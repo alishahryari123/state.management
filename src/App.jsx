@@ -4,7 +4,7 @@ import Header from './component/Header/Header'
 import LocationList from './component/locationList/LocationList'
 import { Toaster } from "react-hot-toast"
 import { Route, Routes } from 'react-router-dom'
-import AppLayout from "./component/appLayout/AppLayout"
+import AppLayout from "./component/appLayout/AppLayout.jsx";
 import Hotels from './component/Hotels/Hotels'
 
 function App() {
