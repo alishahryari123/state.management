@@ -1,10 +1,11 @@
+
 import './App.css'
 import Header from './component/Header/Header'
 import LocationList from './component/locationList/LocationList'
-import { Toaster } from "react-hot-toast";
-import { Route, Routes } from 'react-router-dom';
-import AppLayout from "./component/appLayout/AppLayout";
-import Hotels from './component/Hotels/Hotels';
+import { Toaster } from "react-hot-toast"
+import { Route, Routes } from 'react-router-dom'
+import AppLayout from "./component/appLayout/AppLayout"
+import Hotels from './component/Hotels/Hotels'
 
 function App() {
   return (
@@ -25,3 +26,4 @@ function App() {
 }
 
 export default App
+

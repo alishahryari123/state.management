@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "server": "json-server --delay 500 --watch server/db.json --port 5000 --delay 500",
+    "server": "json-server --watch server/db.json --port 5000 --delay 500",
     "preview": "vite preview"
   },
   "dependencies": {
