@@ -12,6 +12,7 @@ import Bookmark from './component/Bookmark/Bookmark.jsx'
 import BookmarkLayout from './component/BookmarkLayout/BookmarkLayout.jsx'
 import BookmarkListProvider from "./component/context/BookmarlListContex.jsx"
 import SingleBookmark from './component/SingleBookmark/SingleBookmark.jsx'
+import AddNewBookmark from './component/AddNewBookmark/AddNewBookmark.jsx'
 
 function App() {
   return (
@@ -28,7 +29,7 @@ function App() {
           <Route path='/bookmark' element={<BookmarkLayout />}>
             <Route index element={<Bookmark/>} />
             <Route path=':id' element={<div>{<SingleBookmark />}</div>} />
-            <Route path='add' element={<div>single new bookmark</div>} />
+            <Route path='add' element={<AddNewBookmark/>} />
           </Route>
         </Routes>
       </HotelsProvider>                                            

@@ -4,7 +4,7 @@ import { useParams } from 'react-router-dom';
 function SingleBookmark() {
     const navigate = useNavigate();
     const { id } = useParams();
-    const { getBookmark, isLoadingCurrentBookmark, currentBookmark } = useBookmark();
+    const { getBookmark,isLoading, currentBookmark } = useBookmark();
     useEffect(() => {
         getBookmark(id);
 
@@ -14,7 +14,7 @@ function SingleBookmark() {
         navigate(-1);
     }
 
-    if (isLoadingCurrentBookmark || !currentBookmark) return <Loader />
+    if (isLoading|| !currentBookmark) return <Loader />
     return (
         <div>
             <button onClick={handleBack} className='btn btn--back '>&larr;back</button>

@@ -11,10 +11,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/vite": "^4.3.5",
     "axios": "^1.22.0",
     "date": "^2.0.6",
     "leaflet": "^1.9.4",
+    "postcss": "^8.5.35",
     "react": "^19.3.1",
     "react-country-flag": "^3.1.0",
     "react-date-range": "^2.0.1",

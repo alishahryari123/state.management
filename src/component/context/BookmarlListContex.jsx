@@ -1,10 +1,10 @@
+
 import React, { createContext, useContext, useState, useEffect } from 'react'
+
 
 import useFech from '../hooks/useFech'
 import axios from 'axios';
 import toast from 'react-hot-toast';
-
-
 
 
 
@@ -15,34 +15,65 @@ const BASE_URL = "http://localhost:5000";
 
 
 
+
+
+
+
 function BookmarkListProvider({ children }) {
     const [currentBookmark, setCurrentBookmark] = useState(null);
-    const [isLoadingCurrentBookmark, setIsLoadingCurrentBookmark] = useState(false);
+
     const [bookmarks, setBookmarks] = useState([]);
+    const [isLoading, setIsLoading] = useState(false);
 
 
 
-    const { isLoading, data: bookmark } = useFech(
+
+
+    const { data: bookmark } = useFech(
         `${BASE_URL}/bookmarks`);
+
     useEffect(() => {
         if (bookmark) {
             setBookmarks(bookmark);
         }
     }, [bookmark]);
 
+
+
     async function getBookmark(id) {
-        setCurrentBookmark(true);
+        setIsLoading(true);
         setCurrentBookmark(null);
+
         try {
             const { data } = await axios.get(`${BASE_URL}/bookmarks/${id}`);
-            setIsLoadingCurrentBookmark(data);
+            setCurrentBookmark(data);
+
 
         } catch (error) {
             toast.error(error.message);
         } finally {
-            setIsLoadingCurrentBookmark(false);
+            setIsLoading(false);
         }
     }
+
+
+
+    async function createBookmark(newBookmark) {
+
+        try {
+            const { data } = await axios.post(`${BASE_URL}/bookmarks/`, newBookmark);
+
+            setCurrentBookmark(data);
+            setBookmarks((prev) => [...prev, data]);
+
+
+        } catch (error) {
+            toast.error(error.message);
+        } finally {
+            setIsLoading(false);
+        }
+    }
+
 
 
     return (
@@ -52,7 +83,7 @@ function BookmarkListProvider({ children }) {
                 bookmarks,
                 currentBookmark,
                 getBookmark,
-                isLoadingCurrentBookmark, 
+                createBookmark,
             }}>
             {children}
         </BookmarkContext.Provider>
@@ -60,7 +91,10 @@ function BookmarkListProvider({ children }) {
 }
 
 
+
+
 export default BookmarkListProvider
+
 
 export function useBookmark() {
     return useContext(BookmarkContext)

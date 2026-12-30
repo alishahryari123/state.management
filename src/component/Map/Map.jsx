@@ -1,25 +1,31 @@
+
 import React, { useEffect, useState } from 'react'
+
 
 import { MapContainer, TileLayer, Marker, Popup, useMapEvent } from 'react-leaflet'
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useMap } from 'react-leaflet';
 import useGeoLocation from '../hooks/useGeoLocation';
+import useUrlLocation from '../hooks/useUrlLocation';
+
 
 function Map({ markerLocations }) {
-  ;
+    ;
     const [mapCenter, setMapCenter] = useState([50, 4]);
-    const [searchParams, setSearchParams] = useSearchParams();
-    const lat = searchParams.get("lat");
-    const lng = searchParams.get("lng");
+    const [lat, lng] = useUrlLocation();
+
+
 
     const { isLoading: isLoadingPosition,
         position: geoLocationPosition,
         getPosition
     } = useGeoLocation();
 
+
     useEffect(() => {
-        if (lat && lng) setMapCenter([lat, lng]);
+        if (lat && lng) setMapCenter([Number(lat), Number(lng)]);
     }, [lat, lng]);
+
 
     useEffect(() => {
         if (geoLocationPosition?.lat && geoLocationPosition?.lng)
@@ -37,6 +43,7 @@ function Map({ markerLocations }) {
         <div>
             <div className="relative w-screen h-[600px] rounded-xl overflow-hidden">
 
+
                 <MapContainer
                     className="w-full h-full"
                     center={mapCenter}
@@ -44,51 +51,69 @@ function Map({ markerLocations }) {
                     scrollWheelZoom={true}
                 >
 
+
                     <TileLayer
                         attribution='&copy; OpenStreetMap contributors'
                         url="https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png"
                     />
                     <DetectClick />
 
+
                     <ChangeCenter position={mapCenter} />
+
 
                     {markerLocations.map((item) => (
                         <Marker
                             key={item.id}
-                            position={[item.latitude, item.longitude]}
+                            position={[Number(item.latitude), Number(item.longitude)]}
                         >
                             <Popup>{item.host_location}</Popup>
                         </Marker>
                     ))}
                 </MapContainer>
 
-                <button onClick={getPosition} className="absolute bottom-4 left-4 z-[1000] bg-blue-600 text-white px-5 py-3 rounded-lg shadow-lg hover:bg-blue-700">
-                    {isLoadingPosition ? "loading.." : "use yor location"}
+
+                <button onClick={getPosition} className="absolute bottom-4 left-4 z-[1000]
+                    bg-white text-gray-800 px-5 py-3 rounded-lg shadow-lg hover:bg-gray-100 transition"
+                >
+                    {isLoadingPosition ? "loading.." : "use your location"}
                 </button>
+
 
             </div>
         </div>
     )
 }
 
+
 export default Map
+
 
 function ChangeCenter({ position }) {
     const map = useMap();
-    map.setView(position);
+
+    useEffect(() => {
+        map.setView(position);
+    }, [position, map]);
+
     return null;
 }
+
+
 
 
 function DetectClick() {
     const navigate = useNavigate();
 
+
     useMapEvent('click', e => {
         navigate(`/bookmark/add?lat=${e.latlng.lat}&lng=${e.latlng.lng}`);
     });
 
+
     return null;
 }
+
 
 
 
